@@ -49,6 +49,12 @@ test('responsive, themes and official contact destinations', async ({ page }, te
         await page.locator('#tally-frame').scrollIntoViewIfNeeded();
         const frame = page.frameLocator('#tally-frame iframe');
         await expect(frame.getByText('Zuirix — Solicitud de propuesta gratuita')).toBeVisible({ timeout: 30000 });
+        await expect(frame.getByRole('button', { name: 'Solicitar propuesta' })).toBeVisible();
+        await expect.poll(() => frame.locator('body').evaluate((body) => {
+          const button = [...document.querySelectorAll('button')]
+            .find((element) => element.innerText.trim() === 'Solicitar propuesta');
+          return button && button.getBoundingClientRect().bottom <= innerHeight + 2;
+        })).toBe(true);
       }
 
       const overflow = await page.evaluate(() => ({

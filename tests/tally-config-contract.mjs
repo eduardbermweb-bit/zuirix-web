@@ -13,15 +13,15 @@ assert.equal(contactConfig.emailHref, 'mailto:hola@zuirix.com');
 assert.equal(contactConfig.whatsappHref, 'https://wa.me/50769715647');
 assert.equal(contactConfig.tallyFormUrl, 'https://tally.so/r/ladp2p', 'the verified official form is configured');
 assert.deepEqual(resolveTallyForm(), {
-  embedUrl: 'https://tally.so/embed/ladp2p',
+  embedUrl: 'https://tally.so/embed/ladp2p?dynamicHeight=1',
   directUrl: 'https://tally.so/r/ladp2p',
 });
 assert.deepEqual(resolveTallyForm('https://tally.so/r/AbC123'), {
-  embedUrl: 'https://tally.so/embed/AbC123',
+  embedUrl: 'https://tally.so/embed/AbC123?dynamicHeight=1',
   directUrl: 'https://tally.so/r/AbC123',
 });
 assert.deepEqual(resolveTallyForm('https://tally.so/embed/AbC123'), {
-  embedUrl: 'https://tally.so/embed/AbC123',
+  embedUrl: 'https://tally.so/embed/AbC123?dynamicHeight=1',
   directUrl: 'https://tally.so/r/AbC123',
 });
 for (const invalid of [

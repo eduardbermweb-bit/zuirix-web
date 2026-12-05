@@ -24,7 +24,7 @@ export function resolveTallyForm(value = contactConfig.tallyFormUrl) {
     if (url.origin !== 'https://tally.so' || url.search || url.hash || !match) return null;
     const formId = match[1];
     return Object.freeze({
-      embedUrl: `https://tally.so/embed/${formId}`,
+      embedUrl: `https://tally.so/embed/${formId}?dynamicHeight=1`,
       directUrl: `https://tally.so/r/${formId}`,
     });
   } catch {

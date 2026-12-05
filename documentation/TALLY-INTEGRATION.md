@@ -43,9 +43,9 @@ No existe borrado automático confirmado en el plan actual. Revisar manualmente 
 
 ## Integración técnica
 
-`docs/index.html` contiene la URL oficial en `meta[name="tally-form-url"]`. `contact-config.js` acepta únicamente HTTPS en `tally.so`, rutas `/r/<id>` o `/embed/<id>`, sin query ni fragmentos; `tally.js` crea el iframe con título accesible, carga diferida y `referrerPolicy` restrictiva. El enlace directo está presente en HTML para el caso sin JavaScript o si falla la carga. CSP permite `frame-src https://tally.so`; debe verificarse en la preview real.
+`docs/index.html` contiene la URL oficial en `meta[name="tally-form-url"]`. `contact-config.js` acepta únicamente HTTPS en `tally.so`, rutas `/r/<id>` o `/embed/<id>`, sin query ni fragmentos; genera el embed con `dynamicHeight=1`. `tally.js` crea el iframe con título accesible, carga diferida y `referrerPolicy` restrictiva, y solicita el script oficial solo cuando el formulario se acerca al viewport. Si el script no carga, el iframe se abre con altura fija de respaldo. El enlace directo está presente en HTML para el caso sin JavaScript o si falla la carga. CSP permite el frame y el script desde `https://tally.so`; debe verificarse en la preview.
 
-El formulario ha cargado y recibido el envío de prueba en su URL pública. Falta comprobar el iframe con el candidato publicado en la preview Cloudflare, incluidos móvil, CSP, consola y enlace directo.
+El formulario ha cargado y recibido el envío de prueba en su URL pública. El primer preview confirmó el iframe, pero midió contenido de 1.257–1.826 px con una ventana fija de 1.100 px, que dejaba el botón de envío fuera del área inicial. Se implementó la altura dinámica según las opciones estándar gratuitas de Tally; se debe comprobar de nuevo en el preview con CSP y en móvil antes de cerrar el gate.
 
 ## Prueba sintética registrada
 
@@ -53,4 +53,4 @@ Completada el 5 de diciembre de 2026 con nombre y negocio etiquetados como prueb
 
 ## Fuentes
 
-[Notificaciones propias](https://tally.so/help/self-email-notifications), [notificaciones a visitantes](https://tally.so/help/respondent-email-notifications), [privacidad y retención](https://tally.so/help/gdpr), [integración embebida](https://tally.so/help/embed-your-form).
+[Notificaciones propias](https://tally.so/help/self-email-notifications), [notificaciones a visitantes](https://tally.so/help/respondent-email-notifications), [privacidad y retención](https://tally.so/help/gdpr), [integración embebida y altura dinámica](https://tally.so/help/embed-your-form).
