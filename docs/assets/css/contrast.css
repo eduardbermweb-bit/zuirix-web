@@ -1,6 +1,4 @@
-:root{--accent-text:#b9271d}
-@media(prefers-color-scheme:dark){:root{--accent-text:#ff655a}}
-.eyebrow{color:var(--accent-text)}
-.lex-section,.contact-section{background:#0a0a0a;color:#fff;--muted:#d0d0d0}
-.lex-section .eyebrow,.contact-section .eyebrow{color:#ff4436}
-.lex-stage{background:#171717}
+.eyebrow{color:var(--ink)}
+.lex-section,.contact-section{background:#0a0a0a;color:#fff;--muted:#fff}
+.lex-section .eyebrow,.contact-section .eyebrow{color:#fff}
+.lex-stage{background:#0a0a0a}
