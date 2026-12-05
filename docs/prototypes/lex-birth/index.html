@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lex — Prototipo de nacimiento</title>
+<link rel="stylesheet" href="../../assets/css/lex-birth.css">
+</head>
+<body>
+<main>
+  <a href="../../index.html#lex-demo">← Volver a Lex Web</a>
+  <h1>De una pieza de la Z a Lex</h1>
+  <p>Prototipo local con el corte exacto del logo maestro y el cuerpo vectorial aprobado. La silueta no se redibuja.</p>
+  <div class="birth-stage" id="birth-stage">
+    <svg viewBox="0 0 3766 1333" role="img" aria-label="Prototipo de nacimiento de Lex desde el logotipo Zuirix">
+      <rect width="3766" height="1333" fill="#0A0A0A"/>
+      <g class="logo-fill">
+        <use href="../../assets/lex/master/zuirix-logo-sobre-negro-con-ids.svg#logo-sobre-negro"/>
+        <use href="../../assets/lex/master/zuirix-logo-sobre-negro-con-ids.svg#acento-i2"/>
+      </g>
+      <use class="seed" href="../../assets/lex/master/zuirix-logo-sobre-negro-con-ids.svg#z-pieza-lex"/>
+      <g class="lex-body">
+        <g class="lex-body-art" transform="translate(1650 460) scale(3.1)">
+          <use href="../../assets/lex/lex-base.svg#cuerpo"/>
+          <g class="lex-eyes" fill="#FFFFFF" aria-hidden="true">
+            <ellipse cx="108" cy="66" rx="5" ry="8.5"/>
+            <ellipse cx="132" cy="66" rx="5" ry="8.5"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <button id="birth-button" type="button">Iniciar nacimiento</button>
+  <p class="note">Demostración vectorial separada; no forma parte de un despliegue ni del render de producción.</p>
+</main>
+<script type="module" src="../../assets/js/lex-birth.js"></script>
+</body>
+</html>

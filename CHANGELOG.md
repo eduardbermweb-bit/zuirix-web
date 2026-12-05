@@ -1,0 +1,16 @@
+# Changelog
+
+## Unreleased — Zuirix Web v2.0 candidate
+
+- Adds a modular, static GitHub Pages candidate in `docs/` with native ES modules.
+- Adds semantic navigation, keyboard focus states, reduced motion, responsive layout, and a truthful mailto contact flow.
+- Removes the provisional WhatsApp number and fictional portfolio examples from the candidate.
+- Adds a nine-state SVG Lex demonstration without engine audio or runtime dependencies.
+- Consolidates the sole active Pages site under `docs/`; removes the duplicate root site and copied root assets after checking references (Git history and source branches preserve recovery).
+- Aligns commercial content to the owner-confirmed base prices, adds an explicit proposal process, FAQ, project-owned Lex entry, privacy notice, and clear mailto behavior.
+- Adds the owner-confirmed business WhatsApp channel (+507 6971-5647) and centralizes the email and WhatsApp destinations.
+- Prepares a strict Tally embed and direct-link fallback without loading a form until the owner supplies its official URL; documents fields, notifications, plan limits, and privacy.
+- Adds a public-facing candidate page for the Lex Motion Engine own-project case study without exposing private repository links, audio, production files, or master assets.
+- Records restaurant, catalog, and reservation demo concepts privately; none are presented as available demos.
+- Adds a local-only contact mock that neither sends nor stores entered data.
+- Pins CI actions to verified full commit SHAs, disables persisted checkout credentials, and schedules Dependabot updates for Actions.
