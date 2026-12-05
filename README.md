@@ -32,9 +32,13 @@ La web publicada se mantiene íntegra bajo `docs/`. La base remota previa `04d49
 
 ## Contenido comercial y contacto
 
-Los precios base confirmados son Básico $150, Negocio $280 y Pro desde $450, negociables según alcance y presupuesto. Cada propuesta precisa los entregables, costos de terceros, revisiones, hosting y demás condiciones. La página identifica Lex Motion Engine como candidato a caso propio; no muestra clientes ni demos ficticias. Los conceptos de restaurantes, catálogos y reservas aún no están disponibles como demos.
+Los precios base confirmados son Básico $150, Negocio $280 y Pro desde $450, negociables según alcance y presupuesto. Cada propuesta precisa los entregables, costos de terceros, revisiones, hosting y demás condiciones. La página presenta Lex Motion Engine como proyecto propio y dos demos funcionales identificadas como ficticias: Fonda del Patio y Casa Marea. No presenta estas demos como trabajos para clientes.
 
 Los canales aprobados son `hola@zuirix.com` y WhatsApp empresarial `+507 6971-5647`. El CTA principal solicita una propuesta gratuita. El formulario oficial publicado [Zuirix — Solicitud de propuesta gratuita](https://tally.so/r/ladp2p) está integrado mediante iframe y conserva un enlace directo. Una solicitud sintética completó el formulario, mostró la confirmación y generó una notificación recibida en el buzón interno de la cuenta creadora. Las notificaciones internas de Tally llegan al buzón creador de la cuenta; `hola@zuirix.com` recibe correo en Zoho Mail. No se configuró ni se afirma un reenvío entre ambos buzones. La configuración técnica está en `documentation/TALLY-INTEGRATION.md`; la información para visitantes está en `docs/privacy.html`.
+
+## Incorporar futuras demos
+
+Añade cada demo funcional con fuente aprobada bajo docs/demos/<nombre>/, con su propio index.html y recursos locales de CSS/JavaScript compatibles con la CSP del sitio. Inclúyela en el portafolio solo cuando su fuente esté aprobada y sus interacciones funcionen. Identifica claramente las demos ficticias; no recopiles datos, envíes formularios o mensajes ni proceses pagos. Las ideas y carpetas vacías no se muestran al público.
 
 ## Validación
 
