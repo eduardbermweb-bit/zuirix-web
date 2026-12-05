@@ -1,6 +1,6 @@
 # Zuirix Web
 
-Sitio estático para representar los servicios de Zuirix y recibir solicitudes de propuesta. La única copia pública del candidato está en `docs/`, que coincide con el origen observado de GitHub Pages (`main /docs`). No se usa framework ni paquete de runtime.
+Sitio estático para representar los servicios de Zuirix y recibir solicitudes de propuesta. Cloudflare Workers está conectado al repositorio y el candidato configura `docs/` como único directorio de recursos públicos. No se usa framework ni paquete de runtime.
 
 ## Desarrollo local
 
@@ -19,7 +19,7 @@ Detén el servidor con Ctrl-C. Usa HTTP local, no `file://`, para probar módulo
 
 ## Arquitectura
 
-- `docs/`: sitio que GitHub Pages publica desde `main /docs`.
+- `docs/`: única raíz pública; Cloudflare Workers la sirve como recursos estáticos. GitHub Pages sigue configurado históricamente, pero no es la ruta de producción observada.
 - `docs/assets/brand/`: derivados de SVG oficial, inventariados por hash.
 - `docs/assets/fonts/`: Inter y Space Grotesk más licencias OFL.
 - `docs/assets/css/`: tokens, layout, contenido, contraste y componentes por responsabilidad.
@@ -28,13 +28,13 @@ Detén el servidor con Ctrl-C. Usa HTTP local, no `file://`, para probar módulo
 - `prototypes/`: pruebas locales fuera de la raíz publicada.
 - `scripts/`, `tests/`, `.github/`: validación y CI, fuera de la raíz publicada.
 
-Los archivos de la antigua portada raíz y sus copias de recursos se retiraron de esta rama tras revisar referencias. La versión anterior permanece en el historial de Git y las ramas originales continúan intactas. La base remota `04d4912` tiene solo `docs/CNAME` bajo la fuente de Pages, por lo que no es un artefacto completo y verificado para rollback. Antes de la primera publicación se debe aprobar y comprobar una copia de rollback completa dentro de la raíz de publicación; no confiar en revertir a `04d4912` como recuperación del sitio.
+Los archivos de la portada heredada no están en la raíz del candidato. La base remota `04d4912` solo contiene `docs/CNAME` bajo `docs/`; no es un rollback funcional. Conserva el Safe Fallback local y comprueba un artefacto estático completo antes de publicar. El Worker de producción continúa en el commit base hasta que la preview del candidato funcione y supere los bloqueos de captación.
 
 ## Contenido comercial y contacto
 
 Los precios base confirmados son Básico $150, Negocio $280 y Pro desde $450, negociables según alcance y presupuesto. Cada propuesta precisa los entregables, costos de terceros, revisiones, hosting y demás condiciones. La página identifica Lex Motion Engine como candidato a caso propio; no muestra clientes ni demos ficticias. Los conceptos de restaurantes, catálogos y reservas aún no están disponibles como demos.
 
-Los canales aprobados son `hola@zuirix.com` y WhatsApp empresarial `+507 6971-5647`. El CTA principal solicita una propuesta gratuita. Tally es el formulario aprobado, pero la cuenta conectada no tiene un formulario de propuestas publicado; la URL sigue vacía y se pide al propietario antes de activar el iframe. El formulario propuesto pide nombre completo, negocio, correo (requerido), WhatsApp (opcional), tipo, descripción, presupuesto opcional y aceptación del aviso. El fallback `mailto:` solo redacta un correo y no confirma recepción. La configuración y privacidad están documentadas en `docs/TALLY-INTEGRATION.md` y `docs/privacy.html`.
+Los canales aprobados son `hola@zuirix.com` y WhatsApp empresarial `+507 6971-5647`. El CTA principal solicita una propuesta gratuita. El formulario oficial de Tally está publicado en [tally.so/r/ladp2p](https://tally.so/r/ladp2p), pero aún no está vinculado al sitio ni se verificó una recepción sintética. El propietario confirmó que la cuenta creadora verificada usa el buzón empresarial; las notificaciones propias están activadas. La prueba de navegador mostró una página en blanco, por lo que el iframe sigue desactivado. El fallback `mailto:` solo redacta un correo y no confirma recepción. La configuración técnica está en `documentation/TALLY-INTEGRATION.md`; la información para visitantes está en `docs/privacy.html`.
 
 ## Validación
 
@@ -67,11 +67,11 @@ Dependabot revisa semanalmente el lockfile npm y las versiones de GitHub Actions
 
 ## Publicación
 
-1. Confirma en Settings → Pages que la fuente continúa `main /docs` y que `docs/CNAME` contiene `zuirix.com`.
-2. Ejecuta las validaciones y revisión manual; abre un pull request del candidato.
-3. Publica solo tras autorización específica y merge aprobado. No hay workflow de deploy nuevo.
-4. Verifica el run y commit publicado; comprueba HTTPS, redirecciones, contenido, assets, canonical, sitemap y errores de consola. Cloudflare puede cachear la versión anterior.
+1. Comprueba en Cloudflare Workers Builds el repositorio, rama `main`, raíz del proyecto `/`, y los comandos; `wrangler.jsonc` debe servir exclusivamente `./docs`.
+2. Ejecuta las validaciones y revisa una preview aislada de la rama candidata, incluido el contenido 404 y que no se expongan documentos técnicos.
+3. Integra únicamente mediante PR después de superar el gate de release y la verificación sintética de Tally. Workers Builds es el mecanismo de publicación; no habilites un segundo deploy de Pages.
+4. Comprueba que el deployment corresponde al commit integrado y verifica HTTPS, redirecciones, contenido, MIME, cabeceras, Tally y caché. Pages permanece sin cambios hasta confirmar si puede retirarse con seguridad.
 
 ## Rollback
 
-Prepara un PR que restaure el artefacto completo de rollback verificado en `docs/`; valida enlaces y recursos, espera el despliegue de Pages y comprueba el dominio. No reviertas a `04d4912` a ciegas: su carpeta `docs/` solo contiene `CNAME`. No uses DNS para volver a una versión previa. Si ya hay un merge de lanzamiento, el PR puede construirse revirtiendo ese merge y añadiendo el artefacto de rollback verificado. Purga solo las URLs afectadas de Cloudflare si el contenido anterior sigue en caché y existe autorización.
+Para recuperar la web, crea un nuevo PR que restaure el Safe Fallback o el commit estático completo aprobado en `docs/`; no reescribas el historial ni dependas de `04d4912`. Verifica primero el artefacto, sus recursos y CNAME. Espera la nueva versión del Worker, comprueba el dominio, sus rutas y el formulario. Restaura configuraciones Cloudflare solo desde la referencia privada guardada y purga únicamente URLs afectadas si procede.

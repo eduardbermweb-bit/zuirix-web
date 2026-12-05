@@ -20,6 +20,18 @@ for (const required of ['index.html', '404.html', 'privacy.html', 'CNAME', '.noj
   assert.ok(statSync(join(site, required), { throwIfNoEntry: false })?.isFile(), `missing public deployment file: docs/${required}`);
 }
 assert.equal(readFileSync(join(site, 'CNAME'), 'utf8').trim(), 'zuirix.com', 'unexpected CNAME');
+assert.equal(filesUnder(site, ['.md']).length, 0, 'technical Markdown must stay outside the public asset root');
+const wrangler = JSON.parse(readFileSync(join(root, 'wrangler.jsonc'), 'utf8'));
+assert.equal(wrangler.name, 'zuirix-web');
+assert.equal(wrangler.assets?.directory, './docs', 'Workers must serve only docs/');
+assert.equal(wrangler.assets?.not_found_handling, '404-page');
+assert.deepEqual(wrangler.previews, {}, 'Wrangler preview configuration is required and intentionally has no bindings');
+const responseHeaders = readFileSync(join(site, '_headers'), 'utf8');
+assert.match(responseHeaders, /Content-Security-Policy: default-src 'self'/);
+assert.match(responseHeaders, /frame-src https:\/\/tally\.so/);
+assert.match(responseHeaders, /https:\/\/release-web-v2-clean\.zuirix\.com\/\*/);
+assert.match(responseHeaders, /X-Robots-Tag: noindex/);
+assert.doesNotMatch(responseHeaders, /Strict-Transport-Security/i, 'do not set HSTS before production HTTPS is verified');
 for (const duplicate of ['index.html', 'style.css', 'script.js']) {
   assert.equal(statSync(join(root, duplicate), { throwIfNoEntry: false }), undefined, `duplicate root site file remains: ${duplicate}`);
 }

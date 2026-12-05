@@ -8,7 +8,7 @@
 - Usa rojo `#FF4436`, negro `#0A0A0A`, Space Grotesk e Inter conforme a los tokens y guías de marca. No construyas el logotipo con texto o CSS.
 - Usa únicamente servicios y precios confirmados en la oferta de Notion. No inventes clientes, métricas, testimonios, plazos, garantías, ubicación o condiciones comerciales.
 - El WhatsApp empresarial aprobado es +507 6971-5647; usa solo el destino canónico `#business-whatsapp` en `docs/index.html`. El correo empresarial es `hola@zuirix.com`.
-- Tally está aprobado como canal. Hay un borrador del formulario de propuestas, pero no está publicado ni configurado para recibir leads: no inventes su URL ni conectes el borrador al sitio. Mantén vacío `meta[name="tally-form-url"]` hasta validar el formulario oficial y el destinatario empresarial de notificaciones. No envíes datos reales.
+- Tally es el canal aprobado. El formulario oficial `https://tally.so/r/ladp2p` está publicado; el candidato aún mantiene vacía la configuración de embed hasta verificar que carga y recibe respuestas. El destinatario creador confirmado es `hola@zuirix.com`, con notificación propia activada. No declares una recepción verificada sin una respuesta sintética y su notificación. Nunca uses datos de prospectos reales.
 - `mailto:` solo prepara un borrador; nunca afirma que se recibió una solicitud.
 - No añadas secretos, datos de clientes, notas internas de negocio o rutas privadas de usuario al repositorio público.
 
