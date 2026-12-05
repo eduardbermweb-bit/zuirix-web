@@ -1,6 +1,6 @@
 # Zuirix Web
 
-Sitio estático para representar los servicios de Zuirix y recibir solicitudes de propuesta. Cloudflare Workers está conectado al repositorio y el candidato configura `docs/` como único directorio de recursos públicos. No se usa framework ni paquete de runtime.
+Sitio estático de Zuirix para presentar servicios y recibir solicitudes de propuesta. Zuirix Web v2.0.0 está publicado en `main`; Cloudflare Workers sirve exclusivamente `docs/` como directorio público. No se usa framework ni paquete de runtime.
 
 ## Desarrollo local
 
@@ -10,7 +10,7 @@ Desde la raíz del repositorio, sirve directamente la carpeta publicable `docs/`
 python3 -m http.server 8768 --bind 127.0.0.1 --directory docs
 ```
 
-- Sitio candidato: <http://127.0.0.1:8768/>
+- Sitio local: <http://127.0.0.1:8768/>
 - Nacimiento opcional de Lex: <http://127.0.0.1:8768/prototypes/lex-birth/>
 
 Para ver la maqueta local de contacto, usa otro servidor en un terminal separado desde la raíz del repositorio: `python3 -m http.server 8769 --bind 127.0.0.1`. Luego abre <http://127.0.0.1:8769/prototypes/contact-mock/>. La maqueta no envía ni almacena datos.
@@ -28,13 +28,13 @@ Detén el servidor con Ctrl-C. Usa HTTP local, no `file://`, para probar módulo
 - `prototypes/`: pruebas locales fuera de la raíz publicada.
 - `scripts/`, `tests/`, `.github/`: validación y CI, fuera de la raíz publicada.
 
-Los archivos de la portada heredada no están en la raíz del candidato. La base remota `04d4912` solo contiene `docs/CNAME` bajo `docs/`; no es un rollback funcional. Conserva el Safe Fallback local y comprueba un artefacto estático completo antes de publicar. El Worker de producción continúa en el commit base hasta que la preview del candidato funcione y supere los bloqueos de captación.
+La web publicada se mantiene íntegra bajo `docs/`. La base remota previa `04d4912` solo contenía `docs/CNAME`, por lo que no es un rollback web funcional. El Safe Fallback aprobado se conserva fuera de la raíz pública en el espacio privado de Zuirix.
 
 ## Contenido comercial y contacto
 
 Los precios base confirmados son Básico $150, Negocio $280 y Pro desde $450, negociables según alcance y presupuesto. Cada propuesta precisa los entregables, costos de terceros, revisiones, hosting y demás condiciones. La página identifica Lex Motion Engine como candidato a caso propio; no muestra clientes ni demos ficticias. Los conceptos de restaurantes, catálogos y reservas aún no están disponibles como demos.
 
-Los canales aprobados son `hola@zuirix.com` y WhatsApp empresarial `+507 6971-5647`. El CTA principal solicita una propuesta gratuita. El formulario oficial publicado [Zuirix — Solicitud de propuesta gratuita](https://tally.so/r/ladp2p) está integrado mediante iframe y conserva un enlace directo. Una solicitud sintética completó el formulario, mostró la confirmación y generó una notificación recibida en el buzón interno de la cuenta creadora. Ese buzón es distinto del correo público empresarial; la ruta de reenvío de `hola@zuirix.com` aún no se ha comprobado. La configuración técnica está en `documentation/TALLY-INTEGRATION.md`; la información para visitantes está en `docs/privacy.html`.
+Los canales aprobados son `hola@zuirix.com` y WhatsApp empresarial `+507 6971-5647`. El CTA principal solicita una propuesta gratuita. El formulario oficial publicado [Zuirix — Solicitud de propuesta gratuita](https://tally.so/r/ladp2p) está integrado mediante iframe y conserva un enlace directo. Una solicitud sintética completó el formulario, mostró la confirmación y generó una notificación recibida en el buzón interno de la cuenta creadora. Las notificaciones internas de Tally llegan al buzón creador de la cuenta; `hola@zuirix.com` recibe correo en Zoho Mail. No se configuró ni se afirma un reenvío entre ambos buzones. La configuración técnica está en `documentation/TALLY-INTEGRATION.md`; la información para visitantes está en `docs/privacy.html`.
 
 ## Validación
 
@@ -70,7 +70,7 @@ Dependabot revisa semanalmente el lockfile npm y las versiones de GitHub Actions
 1. Comprueba en Cloudflare Workers Builds el repositorio, rama `main`, raíz del proyecto `/`, y los comandos; `wrangler.jsonc` debe servir exclusivamente `./docs`.
 2. Ejecuta las validaciones y revisa una preview aislada de la rama candidata, incluido el contenido 404 y que no se expongan documentos técnicos.
 3. Integra únicamente mediante PR después de superar el gate de release y la verificación sintética de Tally. Workers Builds es el mecanismo de publicación; no habilites un segundo deploy de Pages.
-4. Comprueba que el deployment corresponde al commit integrado y verifica HTTPS, redirecciones, contenido, MIME, cabeceras, Tally y caché. Pages permanece sin cambios hasta confirmar si puede retirarse con seguridad.
+4. Comprueba que el deployment corresponde al commit integrado y verifica HTTPS, redirecciones, contenido, MIME, cabeceras, Tally y caché. GitHub Pages continúa habilitado desde `main/docs` como alojamiento redundante; el dominio público se atiende mediante el Worker de Cloudflare. No se modificó Pages ni DNS.
 
 ## Rollback
 
