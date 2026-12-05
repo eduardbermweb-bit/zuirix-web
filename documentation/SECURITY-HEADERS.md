@@ -2,7 +2,7 @@
 
 ## Alcance actual
 
-El candidato local contiene `docs/_headers` con una política CSP, cabeceras de seguridad y `X-Robots-Tag: noindex` acotado al hostname de preview. El Worker conectado sirve recursos estáticos desde la carpeta configurada en Wrangler. El build del preview del commit `b8b2788` quedó `Ready`; producción no se modificó. Las cabeceras deben comprobarse en la respuesta del preview antes de producción.
+El candidato local contiene `docs/_headers` con una política CSP, cabeceras de seguridad y `X-Robots-Tag: noindex` acotado al hostname de preview. El Worker conectado sirve recursos estáticos desde la carpeta configurada en Wrangler. El panel aún muestra como último build `Ready` el commit `b8b2788`, mientras que el alias de preview entrega el embed con `dynamicHeight=1` que se añadió en `0476ed7`; falta reconciliar ese registro. Producción no se modificó.
 
 Cloudflare Workers Static Assets admite un archivo de texto `_headers` dentro del directorio de assets. Cloudflare interpreta sus reglas y no sirve el propio archivo como recurso. No se incorporan cabeceras de Pages ni se presupone que una respuesta pública 200 valide TLS de extremo a extremo.
 
@@ -16,7 +16,7 @@ Cloudflare Workers Static Assets admite un archivo de texto `_headers` dentro de
 - `Strict-Transport-Security`: no añadir hasta comprobar HTTPS estable en dominio canónico y subdominios; no activar preload.
 - `X-Robots-Tag: noindex` para el hostname de preview, nunca para el dominio de producción.
 
-La CSP permite únicamente `https://tally.so` como frame y origen de script externo; el cargador solo se solicita cuando el formulario entra en proximidad visible. El formulario oficial se cargó y la solicitud sintética llegó. No añadir `unsafe-inline` ni dominios amplios para silenciar errores. Workers procesa `_headers` en assets estáticos. Las cabeceras aún deben verificarse en la respuesta del Worker preview antes de producción.
+La CSP permite únicamente `https://tally.so` como frame y origen de script externo; el cargador solo se solicita cuando el formulario entra en proximidad visible. El formulario oficial se cargó y la solicitud sintética llegó. En el preview se verificaron CSP, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options: DENY` y `X-Robots-Tag: noindex`. HSTS no está presente y no se habilita hasta consolidar HTTPS de producción. No añadir `unsafe-inline` ni dominios amplios para silenciar errores. Workers procesa `_headers` en assets estáticos.
 
 ## Aplicación y rollback
 
