@@ -1,0 +1,5 @@
+.service-card{min-height:330px}
+.service-card ul{padding-left:1.2rem;color:var(--muted)}
+.price{font-size:1.5rem;font-weight:600;color:var(--ink)!important}
+.price span{font-size:.85rem;font-weight:400;color:var(--muted)}
+@media(max-width:760px){.service-card{min-height:220px}}

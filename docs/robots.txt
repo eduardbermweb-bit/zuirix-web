@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zuirix.com/sitemap.xml
