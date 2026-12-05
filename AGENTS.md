@@ -8,7 +8,7 @@
 - Usa rojo `#FF4436`, negro `#0A0A0A`, Space Grotesk e Inter conforme a los tokens y guías de marca. No construyas el logotipo con texto o CSS.
 - Usa únicamente servicios y precios confirmados en la oferta de Notion. No inventes clientes, métricas, testimonios, plazos, garantías, ubicación o condiciones comerciales.
 - El WhatsApp empresarial aprobado es +507 6971-5647; usa solo el destino canónico `#business-whatsapp` en `docs/index.html`. El correo empresarial es `hola@zuirix.com`.
-- Tally está aprobado como canal. El formulario oficial de propuestas no existe todavía: no inventes su URL ni publiques un formulario ficticio. Mantén vacío `meta[name="tally-form-url"]` hasta recibir URL o ID del propietario. No envíes datos de clientes ni configures notificaciones externas sin la aprobación del formulario.
+- Tally está aprobado como canal. Hay un borrador del formulario de propuestas, pero no está publicado ni configurado para recibir leads: no inventes su URL ni conectes el borrador al sitio. Mantén vacío `meta[name="tally-form-url"]` hasta validar el formulario oficial y el destinatario empresarial de notificaciones. No envíes datos reales.
 - `mailto:` solo prepara un borrador; nunca afirma que se recibió una solicitud.
 - No añadas secretos, datos de clientes, notas internas de negocio o rutas privadas de usuario al repositorio público.
 
@@ -25,6 +25,6 @@
 
 - Trabaja en ramas candidatas, preserva todas las ramas y no hagas push, merge en `main`, publicación, cambio de DNS, Pages, Cloudflare o permisos sin autorización específica.
 - Revisa `git status`, `git diff`, referencias y riesgo antes de mover o retirar archivos. Preserva entregables maestros e historial; describe explícitamente cada movimiento o eliminación en el changelog.
-- Ejecuta `node scripts/check.mjs`, `node tests/accessibility-contract.mjs` y `node tests/tally-config-contract.mjs`; revisa después `git diff --check`.
+- Ejecuta `npm ci`, `npm run test:all` y `git diff --check`; para QA de release ejecuta `npm run test:lighthouse` y `npm run test:lighthouse:desktop`.
 - Comprueba manualmente el sitio en localhost limitado a `127.0.0.1`; nunca envíes formularios reales durante pruebas.
 - No describas los checks estáticos como certificación WCAG o prueba completa de seguridad.

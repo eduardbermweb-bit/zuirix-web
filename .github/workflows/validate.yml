@@ -14,6 +14,10 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0, immutable release commit
         with:
           node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: node scripts/check.mjs
       - run: node tests/accessibility-contract.mjs
       - run: node tests/tally-config-contract.mjs
+      - run: npx playwright test

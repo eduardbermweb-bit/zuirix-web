@@ -14,3 +14,6 @@
 - Records restaurant, catalog, and reservation demo concepts privately; none are presented as available demos.
 - Adds a local-only contact mock that neither sends nor stores entered data.
 - Pins CI actions to verified full commit SHAs, disables persisted checkout credentials, and schedules Dependabot updates for Actions.
+- Adds reproducible Playwright and axe browser checks for Chromium, Firefox and WebKit, including the six approved responsive widths, both color themes, all nine Lex states, keyboard navigation, reduced motion and no-JavaScript commercial content.
+- Adds local Lighthouse mobile and desktop commands; screenshots and JSON reports remain outside the public tree.
+- Fixes the mobile menu summary's accessible name so its visible label and computed name agree.

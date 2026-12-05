@@ -38,15 +38,30 @@ Los canales aprobados son `hola@zuirix.com` y WhatsApp empresarial `+507 6971-56
 
 ## Validación
 
+Instala las dependencias fijadas y los tres navegadores con:
+
 ```sh
-node scripts/check.mjs
-node tests/accessibility-contract.mjs
-node tests/tally-config-contract.mjs
+npm ci
+npx playwright install chromium firefox webkit
 ```
 
-El primer comando revisa la integridad de `docs/`, recursos y rutas locales, CSS, JavaScript, manifiesto SEO y que no queden copias del sitio en la raíz. El segundo prueba contratos estáticos de navegación, formularios, reduced motion y Lex. No sustituyen validación semántica HTML, auditoría WCAG manual ni revisión de navegador.
+Comandos de validación:
 
-Antes de proponer publicación, inspecciona en Chrome y Safari, móvil y escritorio; revisa consola, foco, teclado, reduced motion y que ninguna prueba envíe datos reales. GitHub Actions ejecuta checks en pull requests y no despliega.
+```sh
+npm run check:static        # integridad de docs/, rutas, recursos, CSS, JS y SEO
+npm run check:a11y          # contrato estático de navegación, formularios, Lex y motion
+npm run check:tally         # host permitido y activación explícita de la integración
+npm run test:browser        # Chromium, Firefox y WebKit; viewport y temas
+npm run test:responsive     # únicamente matriz responsive
+npm run test:accessibility  # escaneo axe automatizado
+npm run test:lighthouse     # Lighthouse de laboratorio, móvil
+npm run test:lighthouse:desktop
+npm run test:all            # checks estáticos más suite de navegador
+```
+
+La suite de navegador sirve `docs/` directamente como raíz HTTP en loopback `127.0.0.1`, comprueba los anchos 320, 375, 390, 768, 1024 y 1440 px, los temas claro/oscuro, navegación, correo y WhatsApp, contenido sin JavaScript, las nueve expresiones de Lex, reduced motion, página 404 y axe. Las capturas y reportes Lighthouse van a `~/Downloads/Zuirix-Web-v2-QA/`, nunca a `docs/` ni al repositorio. Lighthouse es una medición de laboratorio; axe y los contratos estáticos no sustituyen revisión manual ni certificación WCAG.
+
+GitHub Actions ejecuta checks en pull requests y no despliega. No se envían formularios ni mensajes reales durante pruebas. La versión fijada de herramientas está en `package-lock.json`; Playwright es solo dependencia de desarrollo.
 
 ## Publicación
 
