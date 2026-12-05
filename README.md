@@ -28,7 +28,7 @@ Detén el servidor con Ctrl-C. Usa HTTP local, no `file://`, para probar módulo
 - `prototypes/`: pruebas locales fuera de la raíz publicada.
 - `scripts/`, `tests/`, `.github/`: validación y CI, fuera de la raíz publicada.
 
-Los archivos de la antigua portada raíz y sus copias de recursos se retiraron de esta rama tras revisar referencias. La versión anterior permanece en el historial de Git y las ramas originales continúan intactas; se puede recuperar mediante `git revert`.
+Los archivos de la antigua portada raíz y sus copias de recursos se retiraron de esta rama tras revisar referencias. La versión anterior permanece en el historial de Git y las ramas originales continúan intactas. La base remota `04d4912` tiene solo `docs/CNAME` bajo la fuente de Pages, por lo que no es un artefacto completo y verificado para rollback. Antes de la primera publicación se debe aprobar y comprobar una copia de rollback completa dentro de la raíz de publicación; no confiar en revertir a `04d4912` como recuperación del sitio.
 
 ## Contenido comercial y contacto
 
@@ -57,4 +57,4 @@ Antes de proponer publicación, inspecciona en Chrome y Safari, móvil y escrito
 
 ## Rollback
 
-Prepara un `git revert` del commit de publicación, valida el PR y solicita autorización antes de fusionar. No uses DNS para volver a una versión previa. El historial conserva el sitio raíz anterior.
+Prepara un PR que restaure el artefacto completo de rollback verificado en `docs/`; valida enlaces y recursos, espera el despliegue de Pages y comprueba el dominio. No reviertas a `04d4912` a ciegas: su carpeta `docs/` solo contiene `CNAME`. No uses DNS para volver a una versión previa. Si ya hay un merge de lanzamiento, el PR puede construirse revirtiendo ese merge y añadiendo el artefacto de rollback verificado. Purga solo las URLs afectadas de Cloudflare si el contenido anterior sigue en caché y existe autorización.

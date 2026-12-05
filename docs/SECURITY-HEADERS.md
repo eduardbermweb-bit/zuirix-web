@@ -31,4 +31,4 @@ Sin un entorno de staging o una regla de prueba no invasiva, la política no deb
 
 ## Rollback de cabeceras
 
-Desactivar únicamente la regla de respuesta creada para staging o restaurar su versión previa. Mantener intactos DNS y la configuración global de Cloudflare. Para una publicación posterior, restaurar el commit anterior de Pages y verificar el artefacto servido. HSTS puede permanecer en caché del navegador tras retirar la cabecera; por ello su activación requiere una prueba corta y una ventana de observación antes de ampliarla.
+Desactivar únicamente la regla de respuesta creada para staging o restaurar su versión previa. Mantener intactos DNS y la configuración global de Cloudflare. Para el rollback del sitio, restaurar un artefacto completo previamente revisado en `docs/` y verificarlo en Pages; no asumir que el commit remoto actual es un fallback, porque su `docs/` contiene solo `CNAME`. HSTS puede permanecer en caché del navegador tras retirar la cabecera; por ello su activación requiere una prueba corta y una ventana de observación antes de ampliarla.
