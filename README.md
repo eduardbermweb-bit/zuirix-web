@@ -63,6 +63,8 @@ La suite de navegador sirve `docs/` directamente como raíz HTTP en loopback `12
 
 GitHub Actions ejecuta checks en pull requests y no despliega. No se envían formularios ni mensajes reales durante pruebas. La versión fijada de herramientas está en `package-lock.json`; Playwright es solo dependencia de desarrollo.
 
+Dependabot revisa semanalmente el lockfile npm y las versiones de GitHub Actions. En el repositorio están activas las alertas de vulnerabilidades y las protecciones de secretos y push protection.
+
 ## Publicación
 
 1. Confirma en Settings → Pages que la fuente continúa `main /docs` y que `docs/CNAME` contiene `zuirix.com`.

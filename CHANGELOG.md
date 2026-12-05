@@ -17,3 +17,4 @@
 - Adds reproducible Playwright and axe browser checks for Chromium, Firefox and WebKit, including the six approved responsive widths, both color themes, all nine Lex states, keyboard navigation, reduced motion and no-JavaScript commercial content.
 - Adds local Lighthouse mobile and desktop commands; screenshots and JSON reports remain outside the public tree.
 - Fixes the mobile menu summary's accessible name so its visible label and computed name agree.
+- Schedules weekly Dependabot updates for the pinned npm development toolchain as well as GitHub Actions.
