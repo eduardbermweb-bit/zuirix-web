@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maqueta local del formulario de contacto</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#0a0a0a;color:#fff;font:16px/1.5 system-ui,sans-serif}.wrap{width:min(100% - 2rem,760px);margin:0 auto;padding:3rem 0}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1}form{display:grid;gap:1rem}.field{display:grid;gap:.4rem}input,select,textarea,button{font:inherit}input,select,textarea{min-height:48px;padding:.7rem;border:1px solid #888;background:#fff;color:#0a0a0a}button{min-height:48px;padding:.7rem 1rem;border:0;background:#ff4436;color:#0a0a0a;font-weight:700;cursor:pointer}a{color:#fff}#status{min-height:3rem;padding:1rem;border-left:3px solid #ff4436}.notice{color:#ccc}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p><a href="../../docs/">← Volver a la demo web local</a></p>
+    <p><strong>Maqueta local</strong> · no es el formulario publicado.</p>
+    <h1>Solicita una propuesta gratuita</h1>
+    <p class="notice">Prueba de validación de interfaz. No se envía ni guarda ningún dato.</p>
+    <form id="mock-form">
+      <div class="field"><label for="name">Nombre</label><input id="name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="business">Nombre del negocio (opcional)</label><input id="business" name="business" autocomplete="organization"></div>
+      <div class="field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="contact">Medio de respuesta preferido</label><select id="contact" name="contact"><option>Correo electrónico</option><option>WhatsApp (incluye tu número en la descripción)</option></select></div>
+      <div class="field"><label for="type">Tipo de proyecto</label><select id="type" name="type" required><option value="">Selecciona una opción</option><option>Landing de una página</option><option>Sitio de hasta cuatro secciones</option><option>Sitio y herramienta a medida</option><option>Necesito orientación</option></select></div>
+      <div class="field"><label for="budget">Presupuesto orientativo (opcional)</label><input id="budget" name="budget" autocomplete="off"></div>
+      <div class="field"><label for="message">Descripción breve</label><textarea id="message" name="message" rows="5" required></textarea></div>
+      <button type="submit">Simular revisión</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script>
+    const form = document.querySelector('#mock-form');
+    const status = document.querySelector('#status');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      status.textContent = 'Simulación completada. Ningún dato fue enviado ni almacenado.';
+      form.reset();
+    });
+  </script>
+</body>
+</html>

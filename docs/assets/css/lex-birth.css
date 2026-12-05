@@ -1,0 +1,25 @@
+:root{color-scheme:dark;--bg:#0A0A0A;--fg:#FFFFFF;--red:#FF4436;--muted:#A7A7A7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif;min-height:100vh;display:grid;place-items:center}
+main{width:min(900px,100%);padding:36px 24px;text-align:center}
+h1{font:700 clamp(28px,5vw,48px)/1.08 'Space Grotesk',Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:24px 0 10px}
+p{color:var(--muted);max-width:54ch;margin:0 auto}
+.birth-stage{margin:34px auto 22px;width:min(100%,760px);background:var(--bg);overflow:hidden}
+svg{display:block;width:100%;height:auto}
+.logo-fill{opacity:1}
+.seed{opacity:0;transform-box:fill-box;transform-origin:center}
+.lex-body{opacity:0}
+.lex-body-art{transform-box:view-box;transform-origin:100px 90px}
+.lex-eyes{opacity:0}
+.play .logo-fill{animation:logo-fade 3.8s ease-in forwards}
+.play .seed{animation:seed-leave 2.3s cubic-bezier(.2,.7,.3,1) forwards}
+.play .lex-body{animation:lex-arrive 2.3s 1.4s cubic-bezier(.2,.7,.3,1) forwards}
+.play .lex-eyes{animation:eyes-open .3s 3.3s ease-out forwards}
+@keyframes logo-fade{0%,20%{opacity:1}48%,100%{opacity:0}}
+@keyframes seed-leave{0%,18%{opacity:0;transform:translate(0,0) scale(1)}25%{opacity:1}70%{opacity:1;transform:translate(1450px,150px) scale(.26)}100%{opacity:0;transform:translate(1510px,175px) scale(.22)}}
+@keyframes lex-arrive{0%{opacity:0}75%{opacity:1}100%{opacity:1}}
+@keyframes eyes-open{from{opacity:0;transform:scaleY(.05)}to{opacity:1;transform:scaleY(1)}}
+button{border:0;border-radius:2px;padding:13px 22px;background:var(--fg);color:var(--bg);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+a{display:inline-block;color:var(--fg);margin-top:20px;font-size:14px;text-underline-offset:4px}
+.note{margin-top:24px;font-size:13px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.play *{animation-duration:.01ms!important;animation-delay:0ms!important}}

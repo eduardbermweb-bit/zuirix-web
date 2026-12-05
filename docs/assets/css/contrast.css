@@ -1,0 +1,4 @@
+.eyebrow{color:var(--ink)}
+.lex-section,.contact-section{background:#0a0a0a;color:#fff;--muted:#fff}
+.lex-section .eyebrow,.contact-section .eyebrow{color:#fff}
+.lex-stage{background:#0a0a0a}

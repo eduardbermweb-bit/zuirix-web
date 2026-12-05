@@ -1,0 +1,2 @@
+:root{color-scheme:light dark;--accent:#ff4436;--ink:#0a0a0a;--paper:#fff;--surface:#f7f6f4;--muted:#6b6b6b;--border:#6b6b6b;--content:1160px;--space:clamp(2rem,4vw,3rem);--focus:#0a0a0a;--font-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--font-heading:"Space Grotesk",var(--font-body)}
+@media(prefers-color-scheme:dark){:root{--ink:#fff;--paper:#0a0a0a;--surface:#0a0a0a;--muted:#fff;--border:#6b6b6b;--focus:#fff}}
