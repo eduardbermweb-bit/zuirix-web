@@ -14,7 +14,12 @@ async function observePage(page) {
   page.on('console', (message) => {
     if (message.type() === 'error') issues.push(`console: ${message.text()}`);
   });
-  page.on('requestfailed', (request) => issues.push(`requestfailed: ${request.url()}`));
+  page.on('requestfailed', (request) => {
+    const url = new URL(request.url());
+    // Tally's optional Sentry telemetry can be blocked without affecting form delivery.
+    if (/\.ingest\..*\.sentry\.io$/.test(url.hostname)) return;
+    issues.push(`requestfailed: ${url.origin}${url.pathname}`);
+  });
   page.on('response', (response) => {
     if (response.status() >= 400 && !response.url().includes('/ruta-inexistente')) {
       issues.push(`http ${response.status()}: ${response.url()}`);
@@ -25,13 +30,12 @@ async function observePage(page) {
 
 test('responsive, themes and official contact destinations', async ({ page }, testInfo) => {
   const issues = await observePage(page);
+  await page.setViewportSize({ width: 320, height: 960 });
+  await page.goto('/', { waitUntil: 'networkidle' });
   for (const width of widths) {
     await page.setViewportSize({ width, height: 960 });
     for (const colorScheme of ['light', 'dark']) {
       await page.emulateMedia({ colorScheme });
-      const response = await page.goto('/', { waitUntil: 'networkidle' });
-      expect(response?.status()).toBeGreaterThanOrEqual(200);
-      expect(response?.status()).toBeLessThan(400);
       expect(await page.evaluate(() => innerWidth)).toBe(width);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await expect(page.getByText('$150', { exact: false })).toBeAttached();
@@ -39,6 +43,13 @@ test('responsive, themes and official contact destinations', async ({ page }, te
         .toHaveAttribute('href', 'mailto:hola@zuirix.com');
       await expect(page.locator('#business-whatsapp'))
         .toHaveAttribute('href', 'https://wa.me/50769715647');
+      await expect(page.locator('#tally-direct-link'))
+        .toHaveAttribute('href', 'https://tally.so/r/ladp2p');
+      if (width === 390 && colorScheme === 'light') {
+        await page.locator('#tally-frame').scrollIntoViewIfNeeded();
+        const frame = page.frameLocator('#tally-frame iframe');
+        await expect(frame.getByText('Zuirix — Solicitud de propuesta gratuita')).toBeVisible({ timeout: 30000 });
+      }
 
       const overflow = await page.evaluate(() => ({
         viewport: innerWidth,
@@ -100,6 +111,9 @@ test('mobile menu, keyboard focus, privacy and no-JavaScript content', async ({ 
   await expect(noJs.getByText('$150', { exact: false })).toBeAttached();
   await expect(noJs.locator('#business-email')).toHaveAttribute('href', 'mailto:hola@zuirix.com');
   await expect(noJs.locator('#business-whatsapp')).toHaveAttribute('href', 'https://wa.me/50769715647');
+  await expect(noJs.locator('#tally-direct-link')).toBeVisible();
+  await expect(noJs.locator('#tally-direct-link')).toHaveAttribute('href', 'https://tally.so/r/ladp2p');
+  await expect(noJs.locator('#tally-frame')).toBeHidden();
   await noJs.close();
 });
 

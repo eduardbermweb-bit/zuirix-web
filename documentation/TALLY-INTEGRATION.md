@@ -1,53 +1,55 @@
-# Integración de captación con Tally
+# Captación mediante Tally
 
 ## Estado verificado — 5 de diciembre de 2026
 
-- Formulario oficial: **Zuirix — Solicitud de propuesta gratuita**, ID `ladp2p`, estado publicado: <https://tally.so/r/ladp2p>.
-- El propietario confirmó que el correo creador verificado es `hola@zuirix.com`; las notificaciones propias del formulario están activadas. La recepción efectiva de correo aún no está probada.
-- No se cambió la titularidad ni los ajustes globales de la cuenta conectada, que contiene formularios de otros proyectos.
-- El formulario conserva cero respuestas conocidas. No se ha enviado una respuesta sintética.
-- La integración del sitio permanece apagada: `meta[name="tally-form-url"]` en `docs/index.html` está vacío. Chrome mostró la página pública en blanco tras una recarga; no se verificaron carga, respuesta, notificación ni funcionamiento desde una preview.
-- El sitio mantiene correo y WhatsApp como canales activos. El fallback `mailto:` solo redacta un mensaje y nunca afirma que se recibió.
+- Formulario oficial: **Zuirix — Solicitud de propuesta gratuita**, ID `ladp2p`, publicado en <https://tally.so/r/ladp2p>.
+- La cuenta existente permanece intacta. Tally Settings muestra como correo de registro una dirección Gmail interna distinta del contacto público `hola@zuirix.com`. La notificación propia del formulario está activa y el plan gratuito la permite para el correo de la cuenta creadora; no se contrató Pro ni se cambió titularidad.
+- Una solicitud claramente sintética se completó en el formulario real. Tally mostró su confirmación, registró una respuesta completa y envió una notificación que se encontró en el buzón interno. No se usaron datos de clientes ni se envió comunicación a terceros. El registro sintético se conserva como evidencia y no debe confundirse con un prospecto.
+- El candidato local ya configura `https://tally.so/r/ladp2p`, incorpora el formulario mediante iframe y mantiene un enlace directo visible sin JavaScript. La prueba automatizada local de ese iframe está pendiente; producción no se ha actualizado.
+- `hola@zuirix.com` sigue siendo el contacto empresarial público. No se comprobó el reenvío al buzón interno: el DNS público anuncia MX de Zoho, no de Cloudflare, y el correo sintético enviado a `hola@` no apareció en Gmail. No se modificaron MX ni configuración de correo. La recepción en Zoho y el reenvío/flujo real deben confirmarse antes de afirmar que el alias redirige.
 
-## Campos presentes en el formulario
+## Campos del formulario
 
 1. Nombre y apellido (obligatorio).
 2. Nombre del negocio (opcional).
 3. Correo electrónico (obligatorio).
 4. WhatsApp (opcional).
-5. Tipo de proyecto (obligatorio): página de presentación, sitio empresarial, catálogo digital, herramienta personalizada, reservas o pedidos, asesoramiento, otra necesidad.
+5. Tipo de proyecto (obligatorio): presentación, sitio empresarial, catálogo, herramienta personalizada, reservas o pedidos, asesoramiento u otra necesidad.
 6. Presupuesto aproximado (opcional).
 7. Descripción del proyecto (obligatoria).
 8. Aceptación obligatoria del aviso de privacidad enlazado.
 
-La pantalla de agradecimiento explica que la solicitud se recibió y podrá contactarse por correo o WhatsApp. No declarar esa confirmación verificada hasta completar una prueba sintética en el formulario real.
+El formulario confirma en pantalla la recepción. La web no simula una confirmación propia. El correo empresarial y WhatsApp permanecen como alternativas.
 
-## Notificaciones, costos y conservación
+## Notificaciones y respuesta comercial
 
-- La notificación al propietario es gratuita y está activada para el formulario. El correo creador se confirmó como `hola@zuirix.com`; aún falta verificar entrega con una solicitud sintética.
-- La personalización del destinatario requiere un plan superior según la herramienta conectada. No es necesaria mientras el correo creador verificado siga siendo el buzón empresarial.
-- La confirmación automatizada por correo al visitante requiere Tally Pro; no contratarla. La confirmación en pantalla es suficiente cuando se pruebe en Tally.
-- Tally indica que las notificaciones propias contienen todas las respuestas por defecto y que SendGrid (EE. UU.) puede procesar los datos de correo. Limitar el formulario a los campos aprobados y revisar/limpiar las copias de correo según la misma política de conservación.
-- Retención aprobada: solicitudes no convertidas, 90 días tras el último contacto; clientes activos durante la relación comercial; clientes anteriores durante el tiempo necesario para obligaciones contractuales y legales aplicables. Solicitudes de acceso/eliminación a `hola@zuirix.com`.
-- Si el plan no automatiza la retención, revisar manualmente respuestas y copias de correo. No crear automatizaciones destructivas ni borrar respuestas existentes sin autorización.
+- Tally usa la notificación gratuita al creador del formulario; el mensaje de prueba se recibió en el correo interno de la cuenta, no en el alias público de Zuirix.
+- La dirección de registro de Tally se conserva en los registros privados del propietario y no se expone en código ni documentación pública.
+- La lista de remitentes de Gmail no incluye `hola@zuirix.com`. El buzón Zoho abierto con la identidad empresarial es la ruta que debe usarse para responder como Zuirix; no se envió ninguna respuesta a visitantes. La recepción/reenvío de los mensajes enviados a `hola@` requiere una prueba adicional en Zoho.
+- Tally indica que las notificaciones contienen todas las respuestas por defecto y que su proveedor de correo (SendGrid, EE. UU.) puede procesarlas. Google procesa el mensaje al recibirlo en la cuenta interna. La política pública describe estos destinatarios sin publicar la dirección interna.
+- No se activa confirmación automatizada por correo al visitante ni otra prestación de pago.
 
-## Integración del sitio y privacidad
+## Privacidad y conservación
 
-El módulo `docs/assets/js/contact-config.js` acepta solo enlaces HTTPS de `tally.so` con ruta `/r/<id>` o `/embed/<id>`, sin query ni fragmentos. `tally.js` crea un iframe bajo demanda con título accesible, carga diferida y un enlace directo alternativo. El modo desactivado no debe realizar solicitudes a Tally.
+La política pública `docs/privacy.html` describe los campos, finalidad, Tally, la notificación interna, el correo y WhatsApp como canales y la confirmación en pantalla. El formulario no pide datos sensibles ni archivos.
 
-Tras verificar el formulario, configurar la URL oficial en el meta `tally-form-url`, habilitar CSP `frame-src https://tally.so`, probar el iframe y enlace directo en móvil y escritorio y revisar estados accesibles. La confirmación debe ser la que muestra el Tally real; la página Zuirix no debe simular recepción. Mantener `hola@zuirix.com` y WhatsApp como alternativas.
+Conservación aprobada:
 
-El aviso de privacidad público está en `docs/privacy.html`. Describe los campos, finalidad de respuesta, Tally como proveedor, procesamiento de notificaciones, período aprobado, eliminación manual y copias de correo. No recopilar datos sensibles ni usar analítica.
+- Solicitudes no convertidas: 90 días después del último contacto.
+- Clientes activos: información necesaria durante la relación comercial.
+- Clientes anteriores: información necesaria para obligaciones contractuales y legales.
 
-## Próxima prueba sintética
+No existe borrado automático confirmado en el plan actual. Revisar manualmente Tally y las copias de notificación de acuerdo con esta política; no borrar ni purgar respuestas existentes sin autorización específica. Solicitudes de acceso o eliminación se reciben por `hola@zuirix.com`.
 
-Solo cuando Chrome u otro navegador funcional cargue el formulario:
+## Integración técnica
 
-1. Enviar una solicitud claramente identificada como prueba, con datos sintéticos, nunca de un cliente o tercero.
-2. Confirmar la pantalla final de Tally y el registro de esa respuesta.
-3. Verificar la notificación en `hola@zuirix.com` sin reenviar ni contactar a terceros.
-4. Revisar la integración desde la preview, en móvil y escritorio.
-5. Aplicar el procedimiento manual de eliminación de la respuesta sintética y sus copias de notificación; no purgar la papelera ni borrar otros registros.
+`docs/index.html` contiene la URL oficial en `meta[name="tally-form-url"]`. `contact-config.js` acepta únicamente HTTPS en `tally.so`, rutas `/r/<id>` o `/embed/<id>`, sin query ni fragmentos; `tally.js` crea el iframe con título accesible, carga diferida y `referrerPolicy` restrictiva. El enlace directo está presente en HTML para el caso sin JavaScript o si falla la carga. CSP permite `frame-src https://tally.so`; debe verificarse en la preview real.
+
+El formulario ha cargado y recibido el envío de prueba en su URL pública. Falta comprobar el iframe con el candidato publicado en la preview Cloudflare, incluidos móvil, CSP, consola y enlace directo.
+
+## Prueba sintética registrada
+
+Completada el 5 de diciembre de 2026 con nombre y negocio etiquetados como prueba y correo reservado bajo `.example`. Se confirmó: pantalla de agradecimiento visible, una respuesta completa en Tally y una notificación nueva en el correo interno. No registrar el contenido ni usar los datos sintéticos como cliente. Mantener el registro conforme al procedimiento del propietario; no automatizar eliminación.
 
 ## Fuentes
 

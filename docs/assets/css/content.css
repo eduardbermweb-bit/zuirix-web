@@ -11,8 +11,6 @@
 .faq-list details{padding:1rem 0;border-bottom:1px solid var(--border)}
 .faq-list summary{font-weight:600;cursor:pointer}
 .faq-list details p{max-width:65ch;color:var(--muted)}
-.privacy-note{margin:0;color:var(--paper);font-size:.9rem}
-.privacy-note a{color:var(--paper)}
 .legal-content{max-width:900px;padding-block:clamp(3rem,8vw,6rem)}
 .legal-content h1{margin:0 0 1.5rem}
 .legal-content h2{margin:2.5rem 0 1rem;font-size:1.8rem}
@@ -25,10 +23,6 @@
 .tally-frame{width:100%;min-height:20rem;overflow:hidden;background:#fff}
 .tally-frame iframe{display:block;width:100%;min-height:54rem;border:0;background:#fff}
 .tally-direct-link[hidden]{display:none}
-.consent-field{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.65rem}
-.consent-field input[type="checkbox"]{width:1.2rem;min-height:1.2rem;height:1.2rem;margin:.2rem 0 0;padding:0;accent-color:var(--accent)}
-.consent-field label{font-size:.92rem;font-weight:400}
-.consent-field label a{color:#fff}
 @media(max-width:760px){.contact-channels{display:grid;gap:.75rem}.tally-panel{padding:1rem}.tally-frame iframe{min-height:60rem}}
 @media(max-width:760px){.process-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.process-list{grid-template-columns:1fr}}

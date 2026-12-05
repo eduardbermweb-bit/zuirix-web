@@ -16,7 +16,7 @@ Cloudflare Workers Static Assets admite un archivo de texto `_headers` dentro de
 - `Strict-Transport-Security`: no añadir hasta comprobar HTTPS estable en dominio canónico y subdominios; no activar preload.
 - `X-Robots-Tag: noindex` para el hostname de preview, nunca para el dominio de producción.
 
-La CSP debe comprobarse con el HTML, módulos, fuentes, SVG y Tally real; no añadir `unsafe-inline` ni dominios amplios para silenciar errores. Workers procesa `_headers` en assets estáticos. Las cabeceras se verificarán en la respuesta del Worker y desde el navegador una vez que la preview esté disponible.
+La CSP permite únicamente `https://tally.so` como frame externo; el formulario oficial se cargó en una prueba sintética real. No añadir `unsafe-inline` ni dominios amplios para silenciar errores. Workers procesa `_headers` en assets estáticos. Las cabeceras aún deben verificarse en la respuesta del Worker preview antes de producción.
 
 ## Aplicación y rollback
 

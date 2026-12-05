@@ -23,7 +23,7 @@ Detén el servidor con Ctrl-C. Usa HTTP local, no `file://`, para probar módulo
 - `docs/assets/brand/`: derivados de SVG oficial, inventariados por hash.
 - `docs/assets/fonts/`: Inter y Space Grotesk más licencias OFL.
 - `docs/assets/css/`: tokens, layout, contenido, contraste y componentes por responsabilidad.
-- `docs/assets/js/`: módulos ES para Lex, configuración canónica de canales, formulario Tally y borrador de correo.
+- `docs/assets/js/`: módulos ES para Lex, configuración canónica de canales y formulario Tally.
 - `docs/assets/lex/`: SVG aprobados derivados; no incluye audio ni código del motor audiovisual.
 - `prototypes/`: pruebas locales fuera de la raíz publicada.
 - `scripts/`, `tests/`, `.github/`: validación y CI, fuera de la raíz publicada.
@@ -34,7 +34,7 @@ Los archivos de la portada heredada no están en la raíz del candidato. La base
 
 Los precios base confirmados son Básico $150, Negocio $280 y Pro desde $450, negociables según alcance y presupuesto. Cada propuesta precisa los entregables, costos de terceros, revisiones, hosting y demás condiciones. La página identifica Lex Motion Engine como candidato a caso propio; no muestra clientes ni demos ficticias. Los conceptos de restaurantes, catálogos y reservas aún no están disponibles como demos.
 
-Los canales aprobados son `hola@zuirix.com` y WhatsApp empresarial `+507 6971-5647`. El CTA principal solicita una propuesta gratuita. El formulario oficial de Tally está publicado en [tally.so/r/ladp2p](https://tally.so/r/ladp2p), pero aún no está vinculado al sitio ni se verificó una recepción sintética. El propietario confirmó que la cuenta creadora verificada usa el buzón empresarial; las notificaciones propias están activadas. La prueba de navegador mostró una página en blanco, por lo que el iframe sigue desactivado. El fallback `mailto:` solo redacta un correo y no confirma recepción. La configuración técnica está en `documentation/TALLY-INTEGRATION.md`; la información para visitantes está en `docs/privacy.html`.
+Los canales aprobados son `hola@zuirix.com` y WhatsApp empresarial `+507 6971-5647`. El CTA principal solicita una propuesta gratuita. El formulario oficial publicado [Zuirix — Solicitud de propuesta gratuita](https://tally.so/r/ladp2p) está integrado mediante iframe y conserva un enlace directo. Una solicitud sintética completó el formulario, mostró la confirmación y generó una notificación recibida en el buzón interno de la cuenta creadora. Ese buzón es distinto del correo público empresarial; la ruta de reenvío de `hola@zuirix.com` aún no se ha comprobado. La configuración técnica está en `documentation/TALLY-INTEGRATION.md`; la información para visitantes está en `docs/privacy.html`.
 
 ## Validación
 

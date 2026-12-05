@@ -12,7 +12,7 @@ docs/
   assets/brand/   logotipos y favicon SVG
   assets/fonts/   Inter y Space Grotesk con OFL
   assets/css/     tokens.css, site.css, services.css, content.css, contrast.css
-  assets/js/      main.js, lex.js, contact.js, contact-config.js, tally.js, lex-birth.js
+  assets/js/      main.js, lex.js, contact-config.js, tally.js, lex-birth.js
   assets/lex/     SVG Lex derivados aprobados
   prototypes/     prototipo de nacimiento de Lex opcional
 prototypes/       maqueta local de formulario (fuera del sitio publicable)
@@ -32,7 +32,7 @@ README.md, AGENTS.md, CHANGELOG.md
 
 `docs/index.html` contiene una sola instancia de cada enlace comercial canónico de correo y WhatsApp; `contact-config.js` valida y comparte esos destinos con los módulos. El número de WhatsApp empresarial aprobado es +507 6971-5647. El correo es `hola@zuirix.com`.
 
-Tally es el canal aprobado. El formulario oficial `ladp2p` está publicado y el correo creador empresarial fue confirmado; la integración del sitio sigue desactivada porque Chrome mostró la página del formulario en blanco y no se verificó recepción. `tally.js` acepta únicamente URLs válidas de `tally.so`, crea el iframe bajo demanda y conserva un enlace directo alternativo. La alternativa por correo solo prepara un borrador. Detalles: `documentation/TALLY-INTEGRATION.md`.
+Tally es el canal aprobado. El formulario oficial `ladp2p` carga desde la portada mediante iframe, con enlace directo alternativo incluso sin JavaScript. La recepción sintética y la notificación al correo interno de la cuenta se verificaron. `contact-config.js` limita la URL a `tally.so`; `tally.js` construye el iframe al inicializar la sección. El contacto por correo y WhatsApp sigue visible como alternativa. Detalles: `documentation/TALLY-INTEGRATION.md`.
 
 ## Consolidación completada en `refactor/web-v2`
 

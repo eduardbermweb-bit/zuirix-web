@@ -1,5 +1,4 @@
 import { initializeLex } from './lex.js';
-import { initializeContact } from './contact.js';
 import { initializeTally } from './tally.js';
 
 const year = document.querySelector('#year');
@@ -14,9 +13,4 @@ try {
   initializeTally();
 } catch (error) {
   console.error('No se pudo iniciar el formulario Tally; los canales directos siguen disponibles.', error);
-}
-try {
-  initializeContact();
-} catch (error) {
-  console.error('No se pudo preparar el formulario; el correo directo sigue disponible.', error);
 }
