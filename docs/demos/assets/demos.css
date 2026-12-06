@@ -4,3 +4,6 @@
   --theme: #194d43;
   --wash: #cfebe1;
 }
+
+.back-home{font-size:.92rem;font-weight:700;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:570px){.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.back-home{grid-column:1/-1}}

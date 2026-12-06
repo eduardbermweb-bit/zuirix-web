@@ -75,3 +75,57 @@ test('catalog filters and quantity controls show only a simulated inquiry', asyn
   await expect(page.getByText(/no abre WhatsApp ni envía nada/i)).toBeVisible();
   await expect(page.locator('form')).toHaveCount(0);
 });
+
+test('demo header links return to home while tabs stay independent at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 812 });
+  const routes = [
+    ['/demos/#restaurante', 'Comida de patio.', 'catalogo', 'Detalles que se quedan.'],
+    ['/demos/#catalogo', 'Detalles que se quedan.', 'restaurante', 'Comida de patio.'],
+  ];
+
+  for (const [route, title, otherTab, otherTitle] of routes) {
+    await page.goto(route);
+    const logo = page.getByRole('link', { name: 'Zuirix, inicio' });
+    const back = page.getByRole('link', { name: 'Volver al inicio' });
+    await expect(page.locator('#experience .intro h2')).toHaveText(title);
+    await expect(logo).toBeVisible();
+    await expect(logo).toHaveAttribute('href', '/');
+    await expect(back).toBeVisible();
+    await expect(back).toHaveAttribute('href', '/');
+    await expect(page.locator('#restaurante')).toHaveAttribute('href', '#restaurante');
+    await expect(page.locator('#catalogo')).toHaveAttribute('href', '#catalogo');
+    expect(await page.evaluate(() => innerWidth)).toBe(320);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
+    await page.locator('#' + otherTab).click();
+    await expect(page).toHaveURL(new RegExp('#' + otherTab + '$'));
+    await expect(page.locator('#experience .intro h2')).toHaveText(otherTitle);
+
+    await page.goto(route);
+    await logo.focus();
+    await expect(logo).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(origin + '/');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+    await page.goto(route);
+    await back.focus();
+    await expect(back).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(origin + '/');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  }
+
+  const noJs = await page.context().browser().newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 812 },
+  });
+  const staticPage = await noJs.newPage();
+  await staticPage.goto(origin + '/demos/#catalogo');
+  await expect(staticPage.getByRole('link', { name: 'Zuirix, inicio' })).toBeVisible();
+  await expect(staticPage.getByRole('link', { name: 'Volver al inicio' })).toBeVisible();
+  await staticPage.getByRole('link', { name: 'Volver al inicio' }).click();
+  await expect(staticPage).toHaveURL(origin + '/');
+  await expect(staticPage.getByRole('heading', { level: 1 })).toBeVisible();
+  await noJs.close();
+});
