@@ -19,6 +19,6 @@
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.2",
     "lighthouse": "13.7.0",
-    "wrangler": "4.171.0"
+    "wrangler": "4.173.1"
   }
 }
